@@ -1,6 +1,6 @@
 namespace messaging_zeromq;
 import std;
-import .internal.core;
+import .internal.messaging_zeromq_core;
 
 struct ZmqAssembler {
     max_parts:      i64 = 4,
@@ -42,7 +42,7 @@ fn receive_message(st: ZmqAssembler&, frame_bytes: i64, more: bool) -> RecvResul
         st.bytes = 0;
         return RecvResult { ok: false, rc: 2, .. };
     }
-    if !core::fits_msg(st.bytes, frame_bytes, st.max_bytes) {
+    if !messaging_zeromq_core::fits_msg(st.bytes, frame_bytes, st.max_bytes) {
         st.parts = 0;
         st.bytes = 0;
         return RecvResult { ok: false, rc: 3, .. };

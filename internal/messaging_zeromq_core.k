@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_zeromq_core;
 import std;
 
 fn fits_msg(cur_bytes: i64, add_bytes: i64, max_bytes: i64) -> bool {
