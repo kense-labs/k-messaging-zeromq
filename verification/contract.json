@@ -1,0 +1,8 @@
+{
+  "scope": "ZeroMQ ZMTP 多帧消息重组：校验 MORE 续帧标志、单消息最大帧数与字节上限，仅在末帧到达时交付完整消息。",
+  "domain": "续帧 MORE 标志、帧数上限、字节数上限及超限回滚保护组合。",
+  "mutant": [
+    "st.parts + 1 > st.max_parts",
+    "st.parts + 1 >= st.max_parts"
+  ]
+}
