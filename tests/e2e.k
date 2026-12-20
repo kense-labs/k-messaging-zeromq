@@ -23,5 +23,15 @@ fn main() {
     // 03: next valid single-frame message succeeds cleanly after reset
     let r4 = messaging_zeromq::receive_message(a, 20, false);
     assert(r4.ok && r4.complete && r4.msg_parts == 1 && a.completed_msgs == 2);
+    // diagnostic coverage
+    assert(messaging_zeromq::zeromq_diagnostic(0) == "ok");
+    assert(messaging_zeromq::zeromq_diagnostic(1) == "invalid_frame_length");
+    assert(messaging_zeromq::zeromq_diagnostic(2) == "multipart_frame_limit_exceeded");
+    assert(messaging_zeromq::zeromq_diagnostic(3) == "message_byte_limit_exceeded");
+    assert(messaging_zeromq::zeromq_diagnostic(99) == "unknown_zeromq_error");
+    assert(messaging_zeromq::zeromq_diagnostic(-1) == "unknown_zeromq_error");
+    // edge coverage
+    let e3 = messaging_zeromq::receive_message(a, -1, false);
+    assert(!e3.ok && e3.rc == 1 && messaging_zeromq::zeromq_diagnostic(e3.rc) == "invalid_frame_length");
     print("E2E OK");
 }
