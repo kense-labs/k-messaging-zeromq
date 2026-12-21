@@ -18,13 +18,13 @@ struct RecvResult {
     msg_bytes: i64  = 0,
 }
 
-fn new_assembler(max_parts: i64, max_bytes: i64) -> ZmqAssembler {
+inline fn new_assembler(max_parts: i64, max_bytes: i64) -> ZmqAssembler {
     var mp = if max_parts < 1 { 1 } else { max_parts };
     var mb = if max_bytes < 1 { 1 } else { max_bytes };
     return ZmqAssembler { max_parts: mp, max_bytes: mb, .. };
 }
 
-fn zeromq_diagnostic(rc: i64) -> const u8[:] {
+inline fn zeromq_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_frame_length"; }
     if rc == 2 { return "multipart_frame_limit_exceeded"; }
@@ -32,7 +32,7 @@ fn zeromq_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_zeromq_error";
 }
 
-fn receive_message(st: ZmqAssembler&, frame_bytes: i64, more: bool) -> RecvResult {
+inline fn receive_message(st: ZmqAssembler&, frame_bytes: i64, more: bool) -> RecvResult {
     if frame_bytes < 0 {
         return RecvResult { ok: false, rc: 1, .. };
     }
